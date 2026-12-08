@@ -1,0 +1,9 @@
+# 실행 결과·가중치는 올리지 않는다 (보고 결과는 results/에 따로 모은다)
+runs/
+queues/*_state/
+__pycache__/
+*.pyc
+*.pt
+*.npy
+videos/
+.ipynb_checkpoints/

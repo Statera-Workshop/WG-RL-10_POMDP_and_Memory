@@ -24,7 +24,21 @@ Model information in this README is generated from the working-group model list 
 
 ## Results (report seeds 10-14)
 
-No report-seed (10-14) results yet. The test procedure is in WG-RL-13 docs/PROCESS.md.
+| Run | Seeds | Solved | Mean solved episode | Final 100-episode mean | Other metrics (mean) |
+|---|---|---|---|---|---|
+| DRQN_CartPoleNoVelocity | 5 | 0/5 | - | 194.894 | - |
+| DRQN_MountainCarNoVelocity | 5 | 0/5 | - | -198.232 | - |
+| DRQN_Stack_CartPoleNoVelocity | 5 | 1/5 | 737 | 120.980 | - |
+| DRQN_Stack_MountainCarNoVelocity | 5 | 0/5 | - | -193.190 | - |
+| DRQN_Stored_State_CartPoleNoVelocity | 5 | 0/5 | - | 169.200 | - |
+| DRQN_Stored_State_MountainCarNoVelocity | 5 | 0/5 | - | -186.560 | - |
+| POMDP_DQN_CartPoleNoVelocity | 5 | 0/5 | - | 41.812 | - |
+| POMDP_DQN_MountainCarNoVelocity | 5 | 0/5 | - | -200.000 | - |
+| R2D2_CartPoleNoVelocity | 5 | 0/5 | - | 406.580 | - |
+| R2D2_MountainCarNoVelocity | 5 | 1/5 | 2176 | -142.714 | - |
+| R2D3_MountainCarNoVelocity | 5 | 1/5 | 2253 | -118.920 | - |
+
+Source: results/summary.csv; curves: results/curves/
 
 ## How to run (Windows 10, Anaconda Prompt)
 

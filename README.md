@@ -1,6 +1,6 @@
 # WG-RL-10 POMDP_and_Memory
 
-> Reinforcement-learning working group (Statera-Workshop) · Book: Vol30 Ch07 · Environments: CartPoleNoVelocity, MountainCarNoVelocity
+> Reinforcement-learning working group (Statera-Workshop) · Book: Vol30 Ch07 · Environments: CartPoleNoVelocity, MountainCar, MountainCarContinuous, MountainCarNoVelocity
 
 POMDP baselines, recurrent value functions, R2D2/R2D3, sequence models.
 
@@ -16,11 +16,11 @@ Model information in this README is generated from the working-group model list 
 | L04 | DRQN with Stored State | L02 → hidden state stored in replay | [CartPoleNoVelocity](CartPoleNoVelocity/L04_DRQN_Stored_State.py)<br>[MountainCarNoVelocity](MountainCarNoVelocity/L04_DRQN_Stored_State.py) | Done | L-05 | V30 07_01 |
 | L05 | R2D2 | L04 + M05 → stored state + burn-in + distributed PER | [CartPoleNoVelocity](CartPoleNoVelocity/L05_R2D2.py)<br>[MountainCarNoVelocity](MountainCarNoVelocity/L05_R2D2.py) | Done | L-06, M-06 | V30 07_02 |
 | M05 | R2D3 | L05 + H16 → R2D2 + demonstration replay | [MountainCarNoVelocity](MountainCarNoVelocity/M05_R2D3.py) | Done | M-06 | V30 07_02 |
-| L06 | Decision Transformer | - → return-conditioned sequence modeling | planned: MountainCar, MountainCarCont | Planned |  | V30 07_05 |
+| L06 | Decision Transformer | - → return-conditioned sequence modeling | [MountainCar](MountainCar/L06_Decision_Transformer.py)<br>[MountainCarContinuous](MountainCarContinuous/L06_Decision_Transformer.py) | Planned |  | V30 07_05 |
 | L07 | GTrXL | F08 → gated Transformer-XL memory with PPO | planned: MountainCar, CartPole | Planned |  | V30 07_05 |
 | L08 | POMCP | M08 → particle-belief MCTS | planned: FrozenLake | Optional |  | V30 07_04 |
 
-6 of 9 models have code.
+7 of 9 models have code.
 
 ## Results (report seeds 10-14)
 
@@ -281,6 +281,25 @@ for episode = 1, M do
         end if
     end for
 end for
+```
+
+### L06 Decision Transformer
+
+Parent: - · Change: return-conditioned sequence modeling
+
+```text
+D ← fixed dataset collected once: episodes of a random policy, a rule policy and the rule policy with noise   ◀
+    (no environment interaction is used for learning after this line)
+Input  : causal Transformer over the token sequence (R̂_1, s_1, a_1, …, R̂_t, s_t, a_t), context length K
+Parameters : α, |B|, K, return scale, target return R_target
+Return-to-go R̂_t ← Σ_{t' ≥ t} r_{t'} for every step of every episode in D
+for g = 1, G do   (gradient steps on the fixed dataset)   ◀
+    Sample |B| segments of K consecutive steps (R̂, s, a, t) from D   (left-padded and masked at episode starts)
+    â_t ← head(Transformer(tokens)_{s_t})   (the action is predicted from the state token)
+    Update on cross-entropy(â_t, a_t) (discrete) or ‖â_t − a_t‖² (continuous), padded steps masked
+    every K steps: run the greedy policy in the environment (evaluation only, not stored)
+end for
+Run the final policy for the evaluation episodes with R̂_1 = R_target and R̂_{t+1} = R̂_t − r_t; the judgment uses their mean return
 ```
 
 ## Sources
